@@ -26,11 +26,6 @@
   font-size: 1.12rem;
   letter-spacing: -0.035em;
 }
-.mark {
-  color: var(--mint);
-  display: grid;
-  place-items: center;
-}
 .wordmark {
   border-left: 1px solid #5a6862;
   padding-left: 0.8rem;

@@ -1,4 +1,4 @@
-type IconName = 'github' | 'mail' | 'link' | 'down' | 'back' | 'layers';
+type IconName = 'github' | 'mail' | 'link' | 'down' | 'back';
 const paths: Record<IconName, React.ReactNode> = {
   github: (
     <path
@@ -21,11 +21,6 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   down: <path d="M12 3v16m-6-6 6 6 6-6" />,
   back: <path d="M20 12H4m7-7-7 7 7 7" />,
-  layers: (
-    <>
-      <path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5" />
-    </>
-  ),
 };
 
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {

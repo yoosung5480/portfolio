@@ -10,9 +10,6 @@ function Signature() {
       className={styles.signature}
       aria-label={`${brand.name} 포트폴리오 홈`}
     >
-      <span className={styles.mark}>
-        <Icon name="layers" size={23} />
-      </span>
       <strong>{brand.name}</strong>
       <span className={styles.wordmark}>PORTFOLIO</span>
     </Link>

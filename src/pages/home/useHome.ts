@@ -1,10 +1,7 @@
 import { useDocumentTitle } from '../../shared/hooks/useDocumentTitle';
-import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router';
+import { useEffect, useState } from 'react';
 import { projectDirectory, type ProjectSlug } from '../../shared/data/projects';
-import { strengthAxes, type StrengthAxisId } from './strengthData';
-import { graphNodes, graphOptions, type ProjectMatch } from './knowledgeData';
-import type { CarouselControls, ChartControls, ExperienceScope, HomeModel, KnowledgeGraphModel, ProjectCard, StrengthMapModel } from './types';
+import type { CarouselControls, HomeModel, ProjectCard } from './types';
 
 const projectDetails: Record<
   ProjectSlug,
@@ -40,7 +37,7 @@ const projectDetails: Record<
   },
 };
 
-const portfolio: Omit<HomeModel, 'carousel' | 'chartCarousel' | 'strengthMap' | 'knowledgeGraph'> = {
+const portfolio: Omit<HomeModel, 'carousel'> = {
   projects: projectDirectory.map((project) => ({
     ...project,
     ...projectDetails[project.slug],
@@ -158,8 +155,8 @@ const portfolio: Omit<HomeModel, 'carousel' | 'chartCarousel' | 'strengthMap' | 
   },
 };
 
-function useCarousel(count: number, { initial = 0, suspended = false } = {}): CarouselControls {
-  const [active, select] = useState(initial);
+function useCarousel(count: number): CarouselControls {
+  const [active, select] = useState(0);
   const [playing, setPlaying] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -181,10 +178,10 @@ function useCarousel(count: number, { initial = 0, suspended = false } = {}): Ca
   }, []);
 
   useEffect(() => {
-    if (!playing || hovered || !visible || suspended) return;
+    if (!playing || hovered || !visible) return;
     const timer = window.setTimeout(() => select((active + 1) % count), 5000);
     return () => window.clearTimeout(timer);
-  }, [active, count, hovered, playing, visible, suspended]);
+  }, [active, count, hovered, playing, visible]);
 
   return {
     active,
@@ -199,83 +196,5 @@ function useCarousel(count: number, { initial = 0, suspended = false } = {}): Ca
 export function useHome(): HomeModel {
   useDocumentTitle();
   const carousel = useCarousel(portfolio.projects.length);
-  const chartCarousel = useChartCarousel();
-  const strengthMap = useStrengthMap();
-  const knowledgeGraph = useKnowledgeGraph();
-  return { ...portfolio, carousel, chartCarousel, strengthMap, knowledgeGraph };
-}
-
-function useChartCarousel(): ChartControls {
-  const { hash } = useLocation();
-  const regionRef = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-  const [focusHeld, setFocusHeld] = useState(false);
-  const controls = useCarousel(2, { initial: hash === '#strength-map' ? 1 : 0, suspended: focusHeld || !inView });
-  useEffect(() => {
-    const region = regionRef.current;
-    if (!region) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio >= 0.1), { threshold: 0.1 });
-    observer.observe(region);
-    return () => observer.disconnect();
-  }, []);
-  const { select } = controls;
-  useEffect(() => {
-    if (hash === '#strength-map') select(1);
-    if (hash === '#knowledge-graph') select(0);
-  }, [hash, select]);
-  return { ...controls, regionRef, setFocusHeld };
-}
-
-function useKnowledgeGraph(): KnowledgeGraphModel {
-  const [choice, setChoice] = useState({ result: graphOptions[0], pinned: false });
-  function toggleOption(option: ProjectMatch) {
-    setChoice(({ result, pinned }) => ({ result: option, pinned: result !== option || !pinned }));
-  }
-  function previewProject(primary: ProjectMatch) {
-    setChoice((current) => current.pinned || current.result.slug === primary.slug
-      ? current
-      : { result: primary, pinned: false });
-  }
-  return { ...choice, nodes: graphNodes, options: graphOptions, toggleOption, previewProject };
-}
-
-function useStrengthMap(): StrengthMapModel {
-  const [scope, selectScope] = useState<ExperienceScope>('all');
-  const [axisId, selectAxis] = useState<StrengthAxisId>('model');
-  const [projectFilter, setProjectFilter] = useState<ProjectSlug | 'all'>('all');
-  const selected = strengthAxes.find((axis) => axis.id === axisId)!;
-  function countedIn(axis: typeof selected) {
-    if (projectFilter !== 'all') return axis.references.filter((ref) => ref.slug === projectFilter);
-    return axis.references.filter((ref) => scope === 'all' || ref.slug);
-  }
-  function selectProjectFilter(filter: ProjectSlug | 'all') {
-    setProjectFilter(filter);
-    if (filter === 'all' || selected.references.some((ref) => ref.slug === filter)) return;
-    const axis = strengthAxes.find((item) => item.evidence[0]?.slug === filter)
-      ?? strengthAxes.find((item) => item.references.some((ref) => ref.slug === filter));
-    if (axis) selectAxis(axis.id);
-  }
-  const examples = projectFilter === 'all'
-    ? selected.evidence.slice(0, 2)
-    : selected.evidence.filter((example) => example.slug === projectFilter);
-  return {
-    projectFilter,
-    selectProjectFilter,
-    projectOptions: projectDirectory,
-    scope,
-    selectScope,
-    selected,
-    selectAxis,
-    axes: strengthAxes.map((axis) => ({
-      id: axis.id,
-      label: axis.label,
-      shortLabel: axis.shortLabel,
-      count: countedIn(axis).length,
-    })),
-    counted: countedIn(selected),
-    examples: examples.map((example) => ({
-      ...example,
-      title: projectDirectory.find((project) => project.slug === example.slug)!.title,
-    })),
-  };
+  return { ...portfolio, carousel };
 }

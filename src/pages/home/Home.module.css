@@ -390,7 +390,7 @@
     align-items: center;
     justify-content: start;
     gap: 0.15rem 1rem;
-    padding: 0.8rem 5%;
+    padding: 1.6rem 5%;
   }
   .profileLabel {
     grid-area: label;
@@ -421,17 +421,41 @@
   .body {
     width: 90%;
   }
+  .section {
+    padding-top: 2.4rem;
+  }
+  .body > .section + .section,
+  .body > .secondarySections,
+  .secondarySections + .section {
+    margin-top: 2.5rem;
+  }
+  .records,
+  .activities,
+  .skills,
+  .language,
+  .section > .recordList {
+    margin-top: 1.5rem;
+  }
   .records,
   .secondarySections {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.55rem;
+    gap: 2.5rem;
   }
   .secondarySections {
     gap: 0;
   }
   .secondarySections .section + .section {
     border-top: 1px solid var(--line);
-    margin-top: 1.6rem;
+    margin-top: 2.5rem;
+  }
+  .recordList li,
+  .activities li {
+    padding-block: 0.95rem;
+  }
+  .recordList p,
+  .activities p {
+    margin-top: 0.3rem;
+    line-height: 1.7;
   }
 }
 @media (max-width: 560px) {
@@ -439,13 +463,13 @@
     --gutter: 5%;
   }
   .carouselTitle {
-    padding-top: 1rem;
+    padding-top: 1.6rem;
   }
   .slide {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.7rem;
-    padding-top: 0.75rem;
-    padding-bottom: 1rem;
+    gap: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
   }
   .slideMedia {
     grid-row: 1;
@@ -460,7 +484,7 @@
   }
   .slideCopy p {
     font-size: 0.94rem;
-    line-height: 1.5;
+    line-height: 1.65;
   }
   .slideCopy strong {
     margin: 0.35rem 0 0.55rem;
@@ -483,6 +507,7 @@
   .skills > div {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    padding-block: 0.75rem;
   }
 }
 @media (max-width: 380px) {

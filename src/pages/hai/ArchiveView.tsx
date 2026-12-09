@@ -71,10 +71,10 @@ export function ArchiveView() {
           <blockquote>
           <p><strong><em>Infomation</em></strong></p>
           </blockquote>
-          <p><strong>개발 기간:</strong> 2025/12/29 ~ 2026/03/11</p>
+          <p><strong>개발 기간:</strong> 2025/12/29 ~ 2026/02/11</p>
           <p><strong>팀 구성: 1</strong>인</p>
           <p><strong>담당 업무:</strong> <strong>딥페이크 감지모델 개발</strong></p>
-          <p><strong>성과</strong> : <strong>코드검증통과, 최종 458팀중 최종 6등</strong></p>
+          <p><strong>성과</strong> : <strong>코드검증통과, 최종 TOP10 오프라인 진출</strong></p>
           <blockquote>
           <p><strong><em>Review</em></strong></p>
           </blockquote>

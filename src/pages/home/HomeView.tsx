@@ -4,6 +4,8 @@ import type { HomeModel, RecordEntry } from './types';
 import portrait from './assets/portrait.webp';
 import resumePdf from '../../shared/assets/ai-engineer-resume.pdf?url';
 import { ProjectCarousel } from './ProjectCarousel';
+import { ProjectOverview } from './ProjectOverview';
+import { ChartCarousel } from './ChartCarousel';
 import s from './Home.module.css';
 
 function SectionTitle({ en, ko }: { en: string; ko: string }) {
@@ -62,6 +64,8 @@ export function HomeView({ model }: { model: HomeModel }) {
         </aside>
         <ProjectCarousel projects={model.projects} controls={model.carousel} />
       </div>
+      <ProjectOverview />
+      <ChartCarousel controls={model.chartCarousel} graph={model.knowledgeGraph} radar={model.strengthMap} />
       <div className={s.body}>
         <section id="resume" className={s.section}>
           <SectionTitle en="Résumé" ko="이력" />

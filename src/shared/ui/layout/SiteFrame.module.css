@@ -101,6 +101,9 @@
   .github span {
     display: none;
   }
+  .footer .row {
+    flex-wrap: wrap;
+  }
 }
 @media (max-width: 370px) {
   .header nav {

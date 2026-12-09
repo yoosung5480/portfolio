@@ -1,12 +1,20 @@
 import { useDocumentTitle } from '../../shared/hooks/useDocumentTitle';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
 import { projectDirectory, type ProjectSlug } from '../../shared/data/projects';
-import type { CarouselControls, HomeModel, ProjectCard } from './types';
+import { strengthAxes, type StrengthAxisId } from './strengthData';
+import { graphNodes, graphOptions, type ProjectMatch } from './knowledgeData';
+import type { CarouselControls, ChartControls, ExperienceScope, HomeModel, KnowledgeGraphModel, ProjectCard, StrengthMapModel } from './types';
 
 const projectDetails: Record<
   ProjectSlug,
   Omit<ProjectCard, 'slug' | 'title'>
 > = {
+  'sunghyun-accounting': {
+    field: 'DOCUMENT AUTOMATION',
+    summary: '등기부등본, 감정평가서, 저당목록을 대조해 담보물 배분표를 엑셀로 작성합니다. 현업 문제 해결사례',
+    result: '배분표 생성 268초 · 가중 F1 93.00점   (Opus5는 3시간소요 · 가중 F1 62.49점) ',
+  },
   hai: {
     field: 'COMPUTER VISION',
     summary:
@@ -22,13 +30,8 @@ const projectDetails: Record<
   'open-source': {
     field: 'ML AUTOMATION',
     summary:
-      '실험 코드를 실행하고 오류를 스스로 복구합니다. 2025년 10월 Kaggle 타이타닉 점수 0.779를 기록했습니다.',
+      'Titanic리더보드 0.78947로 직접 튜닝 0.77990 대비 성능 개선, 30회 장기 연속 수행 성공 (GPT-4.1모델 기준)',
     result: '2025 오픈소스 개발자대회 동상',
-  },
-  'sunghyun-accounting': {
-    field: 'DOCUMENT AUTOMATION',
-    summary: '등기부등본, 감정평가서, 저당목록을 대조해 담보물 배분표를 엑셀로 작성합니다.',
-    result: '배분표 생성 268초 · 가중 F1 93.00점   (Opus5는 3시간소요 · 가중 F1 62.49점) ',
   },
   undertone: {
     field: 'CONVERSATIONAL AI',
@@ -37,7 +40,7 @@ const projectDetails: Record<
   },
 };
 
-const portfolio: Omit<HomeModel, 'carousel'> = {
+const portfolio: Omit<HomeModel, 'carousel' | 'chartCarousel' | 'strengthMap' | 'knowledgeGraph'> = {
   projects: projectDirectory.map((project) => ({
     ...project,
     ...projectDetails[project.slug],
@@ -155,8 +158,8 @@ const portfolio: Omit<HomeModel, 'carousel'> = {
   },
 };
 
-function useProjectCarousel(count: number): CarouselControls {
-  const [active, select] = useState(0);
+function useCarousel(count: number, { initial = 0, suspended = false } = {}): CarouselControls {
+  const [active, select] = useState(initial);
   const [playing, setPlaying] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -178,10 +181,10 @@ function useProjectCarousel(count: number): CarouselControls {
   }, []);
 
   useEffect(() => {
-    if (!playing || hovered || !visible) return;
+    if (!playing || hovered || !visible || suspended) return;
     const timer = window.setTimeout(() => select((active + 1) % count), 5000);
     return () => window.clearTimeout(timer);
-  }, [active, count, hovered, playing, visible]);
+  }, [active, count, hovered, playing, visible, suspended]);
 
   return {
     active,
@@ -195,6 +198,84 @@ function useProjectCarousel(count: number): CarouselControls {
 
 export function useHome(): HomeModel {
   useDocumentTitle();
-  const carousel = useProjectCarousel(portfolio.projects.length);
-  return { ...portfolio, carousel };
+  const carousel = useCarousel(portfolio.projects.length);
+  const chartCarousel = useChartCarousel();
+  const strengthMap = useStrengthMap();
+  const knowledgeGraph = useKnowledgeGraph();
+  return { ...portfolio, carousel, chartCarousel, strengthMap, knowledgeGraph };
+}
+
+function useChartCarousel(): ChartControls {
+  const { hash } = useLocation();
+  const regionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+  const [focusHeld, setFocusHeld] = useState(false);
+  const controls = useCarousel(2, { initial: hash === '#strength-map' ? 1 : 0, suspended: focusHeld || !inView });
+  useEffect(() => {
+    const region = regionRef.current;
+    if (!region) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio >= 0.1), { threshold: 0.1 });
+    observer.observe(region);
+    return () => observer.disconnect();
+  }, []);
+  const { select } = controls;
+  useEffect(() => {
+    if (hash === '#strength-map') select(1);
+    if (hash === '#knowledge-graph') select(0);
+  }, [hash, select]);
+  return { ...controls, regionRef, setFocusHeld };
+}
+
+function useKnowledgeGraph(): KnowledgeGraphModel {
+  const [choice, setChoice] = useState({ result: graphOptions[0], pinned: false });
+  function toggleOption(option: ProjectMatch) {
+    setChoice(({ result, pinned }) => ({ result: option, pinned: result !== option || !pinned }));
+  }
+  function previewProject(primary: ProjectMatch) {
+    setChoice((current) => current.pinned || current.result.slug === primary.slug
+      ? current
+      : { result: primary, pinned: false });
+  }
+  return { ...choice, nodes: graphNodes, options: graphOptions, toggleOption, previewProject };
+}
+
+function useStrengthMap(): StrengthMapModel {
+  const [scope, selectScope] = useState<ExperienceScope>('all');
+  const [axisId, selectAxis] = useState<StrengthAxisId>('model');
+  const [projectFilter, setProjectFilter] = useState<ProjectSlug | 'all'>('all');
+  const selected = strengthAxes.find((axis) => axis.id === axisId)!;
+  function countedIn(axis: typeof selected) {
+    if (projectFilter !== 'all') return axis.references.filter((ref) => ref.slug === projectFilter);
+    return axis.references.filter((ref) => scope === 'all' || ref.slug);
+  }
+  function selectProjectFilter(filter: ProjectSlug | 'all') {
+    setProjectFilter(filter);
+    if (filter === 'all' || selected.references.some((ref) => ref.slug === filter)) return;
+    const axis = strengthAxes.find((item) => item.evidence[0]?.slug === filter)
+      ?? strengthAxes.find((item) => item.references.some((ref) => ref.slug === filter));
+    if (axis) selectAxis(axis.id);
+  }
+  const examples = projectFilter === 'all'
+    ? selected.evidence.slice(0, 2)
+    : selected.evidence.filter((example) => example.slug === projectFilter);
+  return {
+    projectFilter,
+    selectProjectFilter,
+    projectOptions: projectDirectory,
+    scope,
+    selectScope,
+    selected,
+    selectAxis,
+    axes: strengthAxes.map((axis) => ({
+      id: axis.id,
+      label: axis.label,
+      shortLabel: axis.shortLabel,
+      count: countedIn(axis).length,
+    })),
+    counted: countedIn(selected),
+    examples: examples.map((example) => ({
+      ...example,
+      title: projectDirectory.find((project) => project.slug === example.slug)!.title,
+    })),
+  };
 }

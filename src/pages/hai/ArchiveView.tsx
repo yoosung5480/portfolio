@@ -21,7 +21,6 @@ import figure19 from './assets/fig-19.webp';
 import figure20 from './assets/fig-20.webp';
 import figure21 from './assets/fig-21.webp';
 import figure22 from './assets/fig-22.webp';
-import s from './Hai.module.css';
 
 const figures = [
   { src: figure00, width: 1370, height: 970, description: "대회 규칙과 평가 절차 안내" },
@@ -46,7 +45,7 @@ const figures = [
   { src: figure19, width: 2682, height: 1198, description: "분류기 구조별 실험과 결과 비교" },
   { src: figure20, width: 2714, height: 1048, description: "디퓨전 학습 데이터 비율별 결과와 최종 모델 선택" },
   { src: figure21, width: 1954, height: 1044, description: "Private 리더보드에서 11위, 점수 0.94073을 기록한 화면" },
-  { src: figure22, width: 1954, height: 1044, description: "코드 검증을 거친 오프라인 발표 진출팀 단체사진" },
+  { src: figure22, width: 600, height: 361, description: "코드 검증을 거친 오프라인 발표 진출팀 단체사진" },
 ];
 
 function ArchiveFigure({ index }: { index: number }) {
@@ -56,10 +55,10 @@ function ArchiveFigure({ index }: { index: number }) {
 
 export function ArchiveView() {
   return (
-    <div className={s.archive}>
+    <div>
       <details>
         <summary>대회 개요와 규칙</summary>
-        <div className={s.archiveText}>
+        <div>
           <p>대회 URL: <a target="_blank" rel="noreferrer" href="https://dacon.io/competitions/official/236628/overview/description">https://dacon.io/competitions/official/236628/overview/description</a><br />
           기술: DeepLearning, Python, forgery detction, pytorch<br />
           날짜: 2025년 12월 29일 → 2026년 2월 2일<br />
@@ -101,7 +100,7 @@ export function ArchiveView() {
       </details>
       <details>
         <summary>문제정의</summary>
-        <div className={s.archiveText}>
+        <div>
           <p>“고화질 디퓨전 생성 모델의 출현이후로 그 문제는 더 확대됐다.”</p>
           <p>딥페이크 문제는 이미지의 화질이나, 생성방식에 따라서 real-fake 2개의 클래쓰 구분이라는 포멧이지만 실제론 아주 넓은 분포의 문제를 해결해야한다. 그러다보니 과적합과 short cut 방지가 주된 목표이다.</p>
           <ArchiveFigure index={1}/>
@@ -111,7 +110,7 @@ export function ArchiveView() {
       </details>
       <details>
         <summary>연구 동향</summary>
-        <div className={s.archiveText}>
+        <div>
           <ul>
           <li>최신 spatial 파운데이션 대형 모델들이 ImageNet등의 챌린지에서 아주 좋은 성능을 보이고 있다.
           <ul>
@@ -157,7 +156,7 @@ export function ArchiveView() {
       </details>
       <details>
         <summary>데이터셋 준비</summary>
-        <div className={s.archiveText}>
+        <div>
           <p>우리가 커버할 범위로 설정한 부분은 기존의 FF++과 Celeb-v2 데이터셋에 더해서 고화질 디퓨전 기반 딥페이크 real-fake데이터셋을 확보하는것이 목표였다.</p>
           <p>Diff : <a target="_blank" rel="noreferrer" href="https://github.com/Rapisurazurite/DiffFace">https://github.com/Rapisurazurite/DiffFace</a>,</p>
           <p>FaceForensics (FF++) : <a target="_blank" rel="noreferrer" href="https://github.com/ondyari/FaceForensics">https://github.com/ondyari/FaceForensics</a>,</p>
@@ -173,7 +172,7 @@ export function ArchiveView() {
       </details>
       <details>
         <summary>이미지 특징 추출기 아키텍쳐 선정</summary>
-        <div className={s.archiveText}>
+        <div>
           <ol type="1">
           <li>나는 이 딥페이크 감지 task 자체를 이번 대회를 통해서 접하기 때문에 사전 조사 시간이 걸린다.</li>
           <li>공용 GPU를 사용하고, 리더보드 점수가 목표이기 때문에 현존 가장 좋은 이미지 특징 추출기의 도움을 받는것으로 빠르게 성능을 올리고자 한다. (또한 그런 spatial model을 다뤄보는것 자체가 또 공부가 될거같다.)</li>
@@ -187,7 +186,7 @@ export function ArchiveView() {
       </details>
       <details>
         <summary>전처리 파이프라인</summary>
-        <div className={s.archiveText}>
+        <div>
           <p>대회 리더보드 Test데이터는 영상과 이미지가 혼합돼있고, 내부적으로 blur, jpeg저화질 처리, 영상 흔들기 깜빡임 등등 여러 처리과정이 들어가있다. 그럼으로 우린 사후 통계과정을 통해서 아래와 같은 예외 상황과, 불운 요소를 최대한 제거하기로 했다.</p>
           <ArchiveFigure index={13}/>
           <p>전체 추론과정은 아래와같이 이뤄진다.</p>
@@ -196,7 +195,7 @@ export function ArchiveView() {
       </details>
       <details>
         <summary>모델 훈련 및 개선</summary>
-        <div className={s.archiveText}>
+        <div>
           <h4>모델 훈련 커리큘럼 구상 - Step by step</h4>
           <p>“FF++같은 기본 딥페이크 데이터셋으로 베이스라인을 만들고, 디퓨전 데이터셋으로 파인튜닝하자.”</p>
           <p>“우리는 시간이 많이 없음으로, 파운데이션 모델의 능력을 최대한 끌어쓰고, 데이터셋 커버리지로 승부본다.”</p>
@@ -348,7 +347,7 @@ export function ArchiveView() {
       </details>
       <details>
         <summary>결과</summary>
-        <div className={s.archiveText}>
+        <div>
           <p><strong>458팀중 전체 11등의 성능으로 최상위권의 성적으로 마무리했다. (0.94073)</strong></p>
           <ArchiveFigure index={21}/>
           <p><strong>또한 대회 내부에서 엄격한 코드검증과, 재현성 평가 이후엔</strong></p>

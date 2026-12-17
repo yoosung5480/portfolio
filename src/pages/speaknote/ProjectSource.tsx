@@ -77,7 +77,7 @@ export function ProjectSource({ openAppendix }: { openAppendix: () => void }) {
 <hr />
 <h5>02. 워크 플로우 설계</h5>
 <p><a href={crag} target="_blank" rel="noreferrer" aria-label="CRAG의 질의 재작성, 문서 평가 및 생성 분기 원본 크기로 보기 (새 창)"><img src={crag} alt="CRAG의 질의 재작성, 문서 평가 및 생성 분기" width={436} height={832} loading="lazy" /></a></p>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col"><strong>query_rewirte :</strong>STT 반환 텍스트를 llm을 통해서 정제된 텍스트로 변환한다.Input : STT 반환 텍스트output : 정제된 텍스트</th>
@@ -180,7 +180,7 @@ export function ProjectSource({ openAppendix }: { openAppendix: () => void }) {
 <p>Chat Worker와 Docs Worker는 하나의 Event Loop 위에서 독립적인 Coroutine으로 동작합니다. 각 Batch는 <code>create_task()</code>로 실행해 이전 Batch의 외부 API 응답을 기다리지 않고 다음 작업을 계속 dispatch하며, Batch 내부 요청은 <code>asyncio.gather()</code>로 동시에 처리했습니다..</p>
 <h3>실험 핵심 요약</h3>
 <p>실험 정보</p>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">항목</th>
@@ -227,7 +227,7 @@ export function ProjectSource({ openAppendix }: { openAppendix: () => void }) {
 </tbody>
 </table></div>
 <p>실험 결과 요약표</p>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">검증</th>
@@ -257,7 +257,7 @@ export function ProjectSource({ openAppendix }: { openAppendix: () => void }) {
 </tr>
 </tbody>
 </table></div>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">Batch</th>

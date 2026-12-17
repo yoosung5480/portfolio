@@ -1,12 +1,11 @@
 // Transcribed from the experiment appendix in the portfolio export.
-import s from './SpeakNote.module.css';
 
 export function ExperimentSource() {
   return <>
 <h3>SpeakNote실험결과상세</h3>
 <hr />
 <h4>1. 실험 핵심 요약</h4>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">항목</th>
@@ -53,7 +52,7 @@ export function ExperimentSource() {
 </tbody>
 </table></div>
 <p>핵심 결론:</p>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">검증</th>
@@ -85,7 +84,7 @@ export function ExperimentSource() {
 </table></div>
 <hr />
 <h4>2. 요청 전송 순간 queue 변화</h4>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">seq</th>
@@ -209,7 +208,7 @@ export function ExperimentSource() {
 </ul>
 <hr />
 <h4>3. Batch 실행 시작 기준 결과</h4>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">Batch</th>
@@ -276,7 +275,7 @@ export function ExperimentSource() {
 </tbody>
 </table></div>
 <p>중요 포인트:</p>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">포인트</th>
@@ -309,7 +308,7 @@ export function ExperimentSource() {
 <hr />
 <h4>4. 요청 ↔ 요청결과 대응표</h4>
 <p>아래 표가 핵심이다. 각 요청이 어느 batch에 들어갔고, <strong>batch 실행 시작시간 기준으로 언제 시작/완료됐으며</strong>, 어떤 LLM 결과 preview를 반환했는지 대응한다.</p>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">seq</th>
@@ -450,7 +449,7 @@ export function ExperimentSource() {
 <hr />
 <h4>5. Batch별 요청-결과 묶음</h4>
 <h5>Batch 1 — maxProcessNum 도달 즉시 flush</h5>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">항목</th>
@@ -480,7 +479,7 @@ export function ExperimentSource() {
 </tr>
 </tbody>
 </table></div>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">seq</th>
@@ -515,7 +514,7 @@ export function ExperimentSource() {
 </tbody>
 </table></div>
 <h5>Batch 2 — maxProcessNum 도달 즉시 flush</h5>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">항목</th>
@@ -545,7 +544,7 @@ export function ExperimentSource() {
 </tr>
 </tbody>
 </table></div>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">seq</th>
@@ -580,7 +579,7 @@ export function ExperimentSource() {
 </tbody>
 </table></div>
 <h5>Batch 3 — maxProcessNum 도달 즉시 flush</h5>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">항목</th>
@@ -610,7 +609,7 @@ export function ExperimentSource() {
 </tr>
 </tbody>
 </table></div>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">seq</th>
@@ -645,7 +644,7 @@ export function ExperimentSource() {
 </tbody>
 </table></div>
 <h5>Batch 4 — patient timeout flush</h5>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">항목</th>
@@ -675,7 +674,7 @@ export function ExperimentSource() {
 </tr>
 </tbody>
 </table></div>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">seq</th>
@@ -697,7 +696,7 @@ export function ExperimentSource() {
 </table></div>
 <hr />
 <h4>6. Polling timeline으로 본 patient flush</h4>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">offset(s)</th>
@@ -773,7 +772,7 @@ export function ExperimentSource() {
 </ul>
 <hr />
 <h4>7. Before / After: 즉시 flush + 비동기 코루틴 지연 최소화</h4>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">관점</th>
@@ -810,7 +809,7 @@ export function ExperimentSource() {
 </tbody>
 </table></div>
 <p>실제 실행 시작 offset 비교:</p>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">Batch</th>
@@ -845,7 +844,7 @@ export function ExperimentSource() {
 <pre><code>{"3개씩 모이는 요청은 즉시 flush되고, flush된 batch들은 앞 batch 완료를 기다리지 않고 background coroutine으로 실행되어 지연을 줄였다. 마지막 1개는 maxProcessNum에 못 미쳤지만 patient 3초 규칙으로 3.35초 후 정상 flush됐다.\n"}</code></pre>
 <hr />
 <h4>8. 최종 판정</h4>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">항목</th>
@@ -961,7 +960,7 @@ export function ExperimentSource() {
 <h5>개선 폭</h5>
 <pre><code>{"{\n  \"lastCompletionSpeedup\": \"105.710 / 17.706 = 5.97x faster\",\n  \"averageCompletionOffsetSpeedup\": \"58.141 / 14.215 = 4.09x faster\",\n  \"averageUserLatencySpeedup\": \"53.641 / 9.690 = 5.54x faster\"\n}\n"}</code></pre>
 <p>표로 정리:</p>
-<div className={s.tableScroll} role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
+<div role="region" aria-label="원문 데이터 표" tabIndex={0}><table>
 <thead>
 <tr>
 <th scope="col">항목</th>

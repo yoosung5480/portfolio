@@ -5,12 +5,19 @@ import award from './assets/award.webp';
 import accounting from './assets/sunghyun-accounting.webp';
 import undertone from './assets/undertone.webp';
 
-const covers = {
+interface Cover {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+const covers: Partial<Record<ProjectSlug, Cover>> = {
   hai: {
     src: hai,
-    width: 1954,
-    height: 1044,
-    alt: '코드 검증을 통과한 HAI 챌린지 오프라인 발표 진출팀 안내',
+    width: 600,
+    height: 361,
+    alt: 'HAI 챌린지 오프라인 본선 참가팀 단체 사진',
   },
   speaknote: {
     src: speaknote,
@@ -39,5 +46,12 @@ const covers = {
 };
 
 export function ProjectCover({ slug }: { slug: ProjectSlug }) {
-  return <img {...covers[slug]} />;
+  const cover = covers[slug];
+  if (!cover) return null;
+
+  return (
+    <a href={cover.src} target="_blank" rel="noreferrer" aria-label={`${cover.alt} 크게 보기 (새 창)`}>
+      <img {...cover} />
+    </a>
+  );
 }

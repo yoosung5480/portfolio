@@ -1,140 +1,228 @@
+import { Link } from 'react-router';
+import resumePdf from '../../shared/assets/ai-engineer-resume.pdf?url';
+import { projectDirectory, type ProjectSlug } from '../../shared/data/projects';
 import { brand } from '../../shared/ui/brand/brand';
 import { Icon } from '../../shared/ui/icon/Icon';
-import type { HomeModel, RecordEntry } from './types';
 import portrait from './assets/portrait.webp';
-import resumePdf from '../../shared/assets/ai-engineer-resume.pdf?url';
-import { ProjectCarousel } from './ProjectCarousel';
-import { ProjectOverview } from './ProjectOverview';
+import type { HomeModel } from './useHome';
 import s from './Home.module.css';
 
-function SectionTitle({ en, ko }: { en: string; ko: string }) {
+interface ProjectLinkProps {
+  slug: ProjectSlug;
+  label?: string;
+  section: 'experience' | 'awards' | 'competitions';
+}
+
+function ProjectLink({ slug, label, section }: ProjectLinkProps) {
+  const project = projectDirectory.find((entry) => entry.slug === slug);
   return (
-    <h2 className={s.sectionTitle}>
-      <span lang="en">{en}</span>
-      {ko}
-    </h2>
+    <Link
+      className={s.link}
+      to={'/' + slug}
+      state={{ homeSection: section }}
+      aria-label={label && project ? label + ' · ' + project.title : undefined}
+    >
+      {label ?? project?.title} <Icon name="arrow" size={16} />
+    </Link>
   );
 }
 
-function RecordList({ items }: { items: RecordEntry[] }) {
+function Profile({ profile }: Pick<HomeModel, 'profile'>) {
   return (
-    <ul className={s.recordList}>
-      {items.map((item) => (
-        <li key={item.name}>
-          <span className={s.date}>{item.date}</span>
-          <div>
-            <strong>{item.name}</strong>
-            {item.detail && <p>{item.detail}</p>}
+    <section id="profile" className={s.profile} aria-label="프로필">
+      <h1>{brand.name}</h1>
+      <img
+        className={s.portrait}
+        src={portrait}
+        alt={brand.name + ' 프로필 사진'}
+        width="354"
+        height="472"
+      />
+      <p className={s.intro}>
+        딥러닝 모델의 학습부터 AI 기반 업무 자동화 시스템 구축까지 경험한 AI Engineer입니다.
+      </p>
+      <dl className={s.summary}>
+        {profile.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
           </div>
-        </li>
+        ))}
+      </dl>
+      <div className={s.contact} role="group" aria-label="연락처와 이력서">
+        <a href={'mailto:' + brand.email} title={brand.email}>
+          <Icon name="mail" /> Email
+        </a>
+        <a href={brand.github} target="_blank" rel="noreferrer" aria-label="GitHub (새 창)">
+          <Icon name="github" /> GitHub
+        </a>
+        <a className={s.resume} href={resumePdf} download="정유성 AI Engineer 이력서.pdf">
+          <Icon name="down" /> 이력서 PDF
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Skills({ skills }: Pick<HomeModel, 'skills'>) {
+  return (
+    <section className={s.section} aria-labelledby="skills">
+      <h2 id="skills" tabIndex={-1}>Skills</h2>
+      <div className={s.skills}>
+        {skills.map(({ group, items }) => (
+          <div key={group}>
+            <h3>{group}</h3>
+            <ul>
+              {items.map(([name, ...icons]) => (
+                <li key={name}>
+                  <span>
+                    {icons.map((icon) => <img key={icon} src={icon} alt="" />)}
+                  </span>
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Experience({ experience }: Pick<HomeModel, 'experience'>) {
+  return (
+    <section className={s.section} aria-labelledby="experience">
+      <h2 id="experience" tabIndex={-1}>경험</h2>
+      {experience.map(({ organization, role, date, work, result, project }) => (
+        <article className={s.job} key={project}>
+          <h3>{organization} <span>· {role}</span></h3>
+          <span className={s.date}>{date}</span>
+          <p>{work}</p>
+          <strong>{result}</strong>
+          <ProjectLink slug={project} label="프로젝트 보기" section="experience" />
+        </article>
       ))}
-    </ul>
+    </section>
+  );
+}
+
+function Institutions({ entries }: { entries: ReadonlyArray<readonly [string, string]> }) {
+  return (
+    <td className={s.institutions}>
+      <dl>
+        {entries.map(([role, name]) => (
+          <div key={role}>
+            <dt>{role}</dt>
+            <dd>{name}</dd>
+          </div>
+        ))}
+      </dl>
+    </td>
+  );
+}
+
+function Awards({ awards, competitions }: Pick<HomeModel, 'awards' | 'competitions'>) {
+  return (
+    <>
+      <section className={s.section} aria-labelledby="awards">
+        <h2 id="awards" tabIndex={-1}>수상</h2>
+        <table className={s.awards} aria-labelledby="awards">
+          <thead>
+            <tr>
+              <th scope="col">대회</th>
+              <th scope="col">주최·주관</th>
+              <th scope="col">성과</th>
+              <th scope="col">프로젝트</th>
+            </tr>
+          </thead>
+          <tbody>
+            {awards.map(({ title, institutions, project, result }) => (
+              <tr key={title}>
+                <th scope="row">{title}</th>
+                <Institutions entries={institutions} />
+                <td><strong>{result}</strong></td>
+                <td><ProjectLink slug={project} section="awards" /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+      <section className={s.section} aria-labelledby="competitions">
+        <h2 id="competitions" tabIndex={-1}>기업 연계 대회 및 수상</h2>
+        <table className={s.competitions} aria-labelledby="competitions">
+          <thead>
+            <tr>
+              <th scope="col">기업</th>
+              <th scope="col">대회</th>
+              <th scope="col">주최·주관 및 운영</th>
+              <th scope="col">성과</th>
+            </tr>
+          </thead>
+          <tbody>
+            {competitions.map(({ company, title, institutions, project, result }) => (
+              <tr key={company}>
+                <th scope="row"><strong>{company}</strong></th>
+                <td>
+                  <ProjectLink slug={project} label={title} section="competitions" />
+                </td>
+                <Institutions entries={institutions} />
+                <td><strong>{result}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </>
+  );
+}
+
+function Background({ activities, education }: Pick<HomeModel, 'activities' | 'education'>) {
+  return (
+    <>
+      <section className={s.section} aria-labelledby="activities">
+        <h2 id="activities" tabIndex={-1}>학내 활동</h2>
+        {activities.map(({ title, detail, link }) => (
+          <article key={title} className={s.activity}>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+            {link && (
+              <a className={s.link} href={link} target="_blank" rel="noreferrer">
+                스터디 GitHub <Icon name="arrow" size={16} />
+              </a>
+            )}
+          </article>
+        ))}
+      </section>
+      <section className={s.section} aria-labelledby="education">
+        <h2 id="education" tabIndex={-1}>학력</h2>
+        <ul className={s.records}>
+          {education.map(({ name, date, status }) => (
+            <li key={name}>
+              <p><strong>{name}</strong> · {status}</p>
+              <span className={s.date}>{date}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className={s.section} aria-labelledby="military">
+        <h2 id="military" tabIndex={-1}>병역</h2>
+        <p className={s.service}>
+          <strong>공군 병장 만기 전역</strong>
+          <span className={s.date}>2020.06.29 – 2022.03.28</span>
+        </p>
+      </section>
+    </>
   );
 }
 
 export function HomeView({ model }: { model: HomeModel }) {
   return (
-    <>
-      <div className={s.hero}>
-        <aside className={s.identity} id="profile" aria-label="프로필">
-          <div className={s.profileLabel}>
-            <span lang="en">Profile</span>프로필
-          </div>
-          <img
-            className={s.portrait}
-            src={portrait}
-            alt="정유성 프로필 사진"
-            width="354"
-            height="472"
-          />
-          <div className={s.contact}>
-            <h1>{brand.name}</h1>
-            <a href={`mailto:${brand.email}`}>{brand.email}</a>
-            <a href="tel:+821024205480">010-2420-5480</a>
-          </div>
-          <a
-            className={s.resumeDownload}
-            href={resumePdf}
-            download="마스터 AI Engineer 지원 이력서.pdf"
-          >
-            <Icon name="down" size={18} />
-            이력서 내려받기 <span lang="en">PDF</span>
-          </a>
-        </aside>
-        <ProjectCarousel projects={model.projects} controls={model.carousel} />
-      </div>
-      <ProjectOverview />
-      <div className={s.body}>
-        <section id="resume" className={s.section}>
-          <SectionTitle en="Résumé" ko="이력" />
-          <div className={s.records}>
-            <section>
-              <h3>수상</h3>
-              <RecordList items={model.awards} />
-            </section>
-            <section>
-              <h3>연구 · 프로젝트 경험</h3>
-              <RecordList items={model.research} />
-            </section>
-          </div>
-        </section>
-        <section id="skills" className={s.section}>
-          <SectionTitle en="Technical skills" ko="기술 · 연구 분야" />
-          <div className={s.skills}>
-            {model.skills.map((group) => (
-              <div key={group.group}>
-                <h3>{group.group}</h3>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-        <div className={s.secondarySections}>
-          <section className={s.section}>
-            <SectionTitle en="Activities" ko="학내 활동" />
-            <ul className={s.activities}>
-              {model.activities.map((a) => (
-                <li key={a.title}>
-                  <h3>{a.title}</h3>
-                  <p>{a.detail}</p>
-                  {a.link && (
-                    <a href={a.link} target="_blank" rel="noreferrer">
-                      스터디 GitHub <Icon name="link" size={14} />
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section className={s.section}>
-            <SectionTitle en="Education" ko="학력" />
-            <RecordList items={model.education} />
-          </section>
-        </div>
-        <section className={s.section}>
-          <SectionTitle en="Language" ko="어학" />
-          <dl className={s.language}>
-            <div>
-              <dt>시험</dt>
-              <dd>
-                {model.language.name} · {model.language.language}
-              </dd>
-            </div>
-            <div>
-              <dt>등급</dt>
-              <dd>{model.language.grade}</dd>
-            </div>
-            <div>
-              <dt>취득일</dt>
-              <dd>{model.language.date}</dd>
-            </div>
-          </dl>
-        </section>
-      </div>
-    </>
+    <div className={s.page}>
+      <Profile profile={model.profile} />
+      <Skills skills={model.skills} />
+      <Experience experience={model.experience} />
+      <Awards awards={model.awards} competitions={model.competitions} />
+      <Background activities={model.activities} education={model.education} />
+    </div>
   );
 }

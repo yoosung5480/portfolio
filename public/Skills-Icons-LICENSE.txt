@@ -1,0 +1,75 @@
+Devicon 2.18.0
+https://github.com/devicons/devicon
+python, javascript, cplusplus, java, pytorch, postgresql, git
+
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Lobe Icons 1.107.0
+https://github.com/lobehub/lobe-icons
+huggingface, nvidia, vllm, langgraph (green backing added)
+
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Simple Icons 16.41.0
+https://github.com/simple-icons/simple-icons
+linux, fastapi
+
+Simple Icons 13.21.0
+https://github.com/simple-icons/simple-icons/blob/13.21.0/icons/docker.svg
+docker
+
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+C programming language logo by ElodinKaldwin
+https://commons.wikimedia.org/wiki/File:C_Programming_Language.svg
+
+LangChain parrot and link emoji
+Apple emoji artwork via emoji-datasource-apple 15.1.2
+https://github.com/iamcal/emoji-data
+https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/1f99c.png
+https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/1f517.png
+
+Ultralytics
+https://www.ultralytics.com/brand
+
+All product names, logos and brands belong to their respective owners.

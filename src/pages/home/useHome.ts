@@ -1,200 +1,186 @@
 import { useDocumentTitle } from '../../shared/hooks/useDocumentTitle';
-import { useEffect, useState } from 'react';
-import { projectDirectory, type ProjectSlug } from '../../shared/data/projects';
-import type { CarouselControls, HomeModel, ProjectCard } from './types';
+import c from './assets/skills/c.svg';
+import cpp from './assets/skills/cplusplus.svg';
+import docker from './assets/skills/docker.svg';
+import fastApi from './assets/skills/fastapi.svg';
+import git from './assets/skills/git.svg';
+import huggingFace from './assets/skills/huggingface.svg';
+import java from './assets/skills/java.svg';
+import javaScript from './assets/skills/javascript.svg';
+import langChainLink from './assets/skills/langchain-link.png';
+import langChainParrot from './assets/skills/langchain-parrot.png';
+import langGraph from './assets/skills/langgraph.svg';
+import linux from './assets/skills/linux.svg';
+import nvidia from './assets/skills/nvidia.svg';
+import postgreSql from './assets/skills/postgresql.svg';
+import pyTorch from './assets/skills/pytorch.svg';
+import python from './assets/skills/python.svg';
+import ultralytics from './assets/skills/ultralytics.svg';
+import vllm from './assets/skills/vllm.svg';
 
-const projectDetails: Record<
-  ProjectSlug,
-  Omit<ProjectCard, 'slug' | 'title'>
-> = {
-  'sunghyun-accounting': {
-    field: 'DOCUMENT AUTOMATION',
-    summary: '등기부등본, 감정평가서, 저당목록을 대조해 담보물 배분표를 엑셀로 작성합니다. 현업 문제 해결사례',
-    result: '배분표 생성 268초 · 가중 F1 93.00점   (Opus5는 3시간소요 · 가중 F1 62.49점) ',
+const profile = [
+  ['학력', '부산대학교 컴퓨터공학과 · 졸업예정'],
+  ['실무', '성현회계법인 · AI 기반 회계 실무 자동화 프로젝트'],
+  ['연구', '부산대학교 컴퓨터비전 연구실 학부연구생'],
+  ['교육', 'NVIDIA 딥러닝 PBL 수료'],
+  ['어학', 'OPIc IH'],
+  ['수상', '총 5회 수상 · 최우수상 2회 · 전국대회 수상 2회'],
+  ['대회', 'Hecto AI Challenge 458팀 중 Top10 본선 진출'],
+];
+
+const skills = [
+  {
+    group: 'AI 모델링',
+    items: [
+      ['PyTorch', pyTorch],
+      ['Hugging Face', huggingFace],
+      ['Ultralytics', ultralytics],
+      ['CUDA', nvidia],
+    ],
   },
-  hai: {
-    field: 'COMPUTER VISION',
-    summary:
-      '데이터 구축부터 모델 학습·추론까지 직접 설계했습니다. 리더보드 weighted AUC 0.94를 기록했습니다.',
-    result: 'Hecto AI Challenge 코드 재현통과, 최종 Top10 본선 진출',
+  {
+    group: 'AI 응용 · 백엔드',
+    items: [
+      ['LangChain', langChainParrot, langChainLink],
+      ['LangGraph', langGraph],
+      ['vLLM', vllm],
+      ['FastAPI', fastApi],
+    ],
   },
-  speaknote: {
-    field: 'RETRIEVAL SYSTEMS',
-    summary:
-      '강의 음성과 자료를 연결해 필기용 주석을 생성합니다. 팀에서 CRAG와 비동기 요청 처리를 설계했습니다.',
-    result: 'AI·SW 융합 해커톤 최우수상',
+  {
+    group: '데이터 · 개발 도구',
+    items: [
+      ['PostgreSQL', postgreSql],
+      ['Docker', docker],
+      ['Linux', linux],
+      ['Git', git],
+    ],
   },
-  'open-source': {
-    field: 'ML AUTOMATION',
-    summary:
-      'Titanic리더보드 0.78947로 직접 튜닝 0.77990 대비 성능 개선, 30회 장기 연속 수행 성공 (GPT-4.1모델 기준)',
-    result: '2025 오픈소스 개발자대회 동상',
+  {
+    group: '프로그래밍 언어',
+    items: [
+      ['Python', python],
+      ['C++', cpp],
+      ['C', c],
+      ['Java', java],
+      ['JavaScript', javaScript],
+    ],
   },
-  undertone: {
-    field: 'CONVERSATIONAL AI',
-    summary: '대화에 맞는 답변 후보를 만들고, 골든셋으로 검증한 평가 기준에 따라 추천합니다.',
-    result: '부산대 딥러닝 PBL 팀 프로젝트 우수상, 추천 지연 55초 → 3.1초',
+] as const;
+
+const experience = [
+  {
+    organization: '성현회계법인',
+    role: '실무 프로젝트',
+    date: '2026.07.27 – 2026.08.07',
+    work: '문서 3종의 담보 정보와 감정평가액을 대조해 담보물 배분표를 자동으로 작성하는 Agentic 시스템을 개발했습니다.',
+    result: '문서 추출 시간 82% 단축 · 추론 비용 96% 절감',
+    project: 'sunghyun-accounting',
   },
-};
-
-const portfolio: Omit<HomeModel, 'carousel'> = {
-  projects: projectDirectory.map((project) => ({
-    ...project,
-    ...projectDetails[project.slug],
-  })),
-  education: [
-    { date: '2026.06.25 – 2026.07.20', name: 'NVIDIA 딥러닝 PBL', detail: '135시간 과정 수료' },
-    { date: '2023.03 – 현재', name: '부산대학교 컴퓨터공학과', detail: '졸업예정' },
-    { date: '2016.03 – 2019.02', name: '용인고등학교', detail: '졸업' },
-  ],
-  awards: [
-    {
-      date: '2026.07',
-      name: '부산대 딥러닝 PBL 팀 프로젝트 우수상',
-      detail: '부산대 AI융합교육원·한컴이노스트림 주관',
-    },
-    {
-      date: '2026.02',
-      name: 'HAI 딥페이크 감지모델 개발대회, 오프라인 본선 top10 진출',
-      detail: 'Hecto , 데이콘 주관 도커이미지 제출 재현성 통과 ',
-    },
-    {
-      date: '2025.12',
-      name: '2025 오픈소스 개발자대회 AI 부문 동상',
-      detail: '과학기술정보통신부 주관',
-    },
-    {
-      date: '2025.07',
-      name: '제10회 AI·SW 융합 해커톤 일반부 최우수상',
-      detail: '과학기술정보통신부 · 부산광역시 주관',
-    },
-    {
-      date: '2025.05',
-      name: 'Upstage x 부산대 Document Challenge 최우수상',
-      detail: '부산대 AI융합교육원 · Upstage 주관',
-    },
-  ],
-  research: [
-    {
-      date: '2026.7.27 – 2026.08.07',
-      name: '성현회계법인 담보물배분표 분석 자동화 프로젝트',
-      detail: '실무를 LangChain기반 AI Agentic 시스템 개발을 통해 해결. 비정형 pdf 3종 데이터추출과 대조 및 엑셀시트 작성 자동화',
-    },
-    {
-      date: '2026.07.13 – 2026.07.20',
-      name: 'UnderTone',
-      detail: 'BM25를 활용한 실시간 추천 맥락반환 RAG시스템. 좋은 맥락이라는 모호한 문제를 골든셋 구성과 검증체계를 통해 수치화',
-    },
-    {
-      date: '2025.12 – 2026.02',
-      name: 'HAI · Hecto AI Challenge',
-      detail: '딥페이크 감지 모델 개발대회. 데이터수집 부터 모델 선정 및 추론 파이프라인 개발후 Docker 이미지 제출로 코드 재현성 평가',
-    },
-    {
-      date: '2025.05 – 2025.10',
-      name: 'SpeakNote',
-      detail:
-        '자동 강의 기록을 하고, 부연 설명 주석을 생성하는 실시간 CRAG기반 학습도움 웹서비스, 비동기로 병렬처리, 코루틴으로 누적지연 해소',
-    },
-    {
-      date: '2025.05 – 2025.12',
-      name: 'AutoFineTuner',
-      detail:
-        '머신러닝 실험 자동화 하네스 개발. 사람 개입없이 타이타닉 리더보드 0.78947 달성, 30회 장기연속 튜닝 실험성공 (GPT-4.1기준)',
-    },
-    {
-      date: '2025.05 – 2025.11',
-      name: 'VIPLAB · 독도 수중 어종 객체탐지',
-      detail:
-        '진행 중인 연구실 팀 프로젝트에 합류해 해양 산호초 세그멘테이션 데이터셋을 활용했습니다. 기존 YOLO 모델의 mAP@0.5를 0.902에서 0.911로 개선했습니다.',
-    },
-    {
-      date: '2024.06 – 2026.09',
-      name: '부산대학교 컴퓨터비전 연구실 VIPLAB',
-      detail: '학부연구생',
-    },
-  ],
-  skills: [
-    { group: '언어', items: ['Python', 'C++', 'Java', 'JavaScript'] },
-    {
-      group: '프레임워크 · 환경',
-      items: ['PyTorch', 'TensorFlow', 'LangChain', 'Linux'],
-    },
-    {
-      group: '연구 · 개발 분야',
-      items: [
-        '컴퓨터 비전',
-        '자연어 처리(NLP)',
-        '데이터 분석',
-        '워크플로우 자동화',
-      ],
-    },
-  ],
-  activities: [
-    {
-      title: '교내 SW 스터디 그룹장 · 우수조 선정',
-      detail:
-        '광진구 키즈카페 입지를 분석하는 데이터 분석 대회에 출전했습니다.',
-      link: 'https://github.com/2025-PNU-SW-StudyGroup/PNUSW-14',
-    },
-    {
-      title: '부산대학교 정보의생명공학부 학생회',
-      detail: '2024년 기획부원으로 학내 행사 기획과 운영에 참여했습니다.',
-    },
-    {
-      title: '경제·시사 동아리 ERIP',
-      detail:
-        '조장으로서 경제·정책 이슈에 관한 토론과 분석 활동에 참여했습니다.',
-    },
-  ],
-  language: {
-    name: 'OPIc',
-    language: '영어',
-    grade: 'IH',
-    date: '2026.09.10',
+  {
+    organization: '부산대학교 컴퓨터비전 연구실 VIPLAB',
+    role: '학부연구생',
+    date: '2024.06 – 2026.09',
+    work: '독도 수중 영상의 학습 데이터와 탐지 결과를 비교해 일부 어류의 바운딩 박스 라벨이 누락된 것을 발견했습니다. 세그멘테이션 데이터셋으로 YOLO의 공유 백본을 학습시켜 어종 탐지 성능을 높였습니다.',
+    result: '어류 5종 mAP@0.5 0.902 → 0.911',
+    project: 'viplab',
   },
-};
+] as const;
 
-function useCarousel(count: number): CarouselControls {
-  const [active, select] = useState(0);
-  const [playing, setPlaying] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  const [hovered, setHovered] = useState(false);
-  const [visible, setVisible] = useState(() => !document.hidden);
+const awards = [
+  {
+    title: '제10회 부산 AI·SW 융합 해커톤 일반부',
+    // https://his.pusan.ac.kr/bbs/swedu/6906/1727032/artclView.do
+    institutions: [
+      ['주최', '과학기술정보통신부 · 부산광역시 · 정보통신기획평가원'],
+      ['주관', '부산대학교 등 8개 대학'],
+    ],
+    result: '최우수상',
+    project: 'speaknote',
+  },
+  {
+    title: '2025 오픈소스 개발자대회',
+    // src/pages/open-source/assets/contest-poster.jpg
+    institutions: [
+      ['주최', '과학기술정보통신부'],
+      ['주관', '정보통신산업진흥원(NIPA)'],
+    ],
+    result: '동상',
+    project: 'open-source',
+  },
+  {
+    title: '교내 졸업과제 캡스톤 디자인',
+    institutions: [['주관', '부산대학교 정보의생명공학대학']],
+    result: '동상',
+    project: 'speaknote',
+  },
+] as const;
 
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updateMotion = () => {
-      if (preference.matches) setPlaying(false);
-    };
-    const updateVisibility = () => setVisible(!document.hidden);
-    document.addEventListener('visibilitychange', updateVisibility);
-    preference.addEventListener('change', updateMotion);
-    return () => {
-      document.removeEventListener('visibilitychange', updateVisibility);
-      preference.removeEventListener('change', updateMotion);
-    };
-  }, []);
+const competitions = [
+  {
+    company: 'Hecto',
+    title: 'HAI 딥페이크 감지모델 개발대회',
+    // https://dacon.io/competitions/official/236628/overview/description
+    institutions: [
+      ['주최·주관', '헥토(Hecto)'],
+      ['운영', '데이콘'],
+    ],
+    result: '458팀 중 최종 10팀 선정',
+    project: 'hai',
+  },
+  {
+    company: 'Upstage',
+    title: 'Document AI Challenge',
+    // https://cse.pusan.ac.kr/dext5editordata/2025/05/20250516_154913421_92244.png
+    // https://swedu.pusan.ac.kr/swedu/16139/subview.do
+    institutions: [
+      ['주최', '부산대 소프트웨어융합교육원(현 AI융합교육원)'],
+      ['주관', '부산대 AID'],
+      ['후원', 'Upstage'],
+    ],
+    result: '최우수상',
+    project: 'speaknote',
+  },
+  {
+    company: '한컴이노스트림',
+    title: 'NVIDIA 딥러닝 PBL',
+    // https://swedu.pusan.ac.kr/bbs/swedu/2265/1441931/artclView.do
+    institutions: [
+      ['주관', '부산대학교 AI융합교육원'],
+      ['참여기업', '한컴이노스트림'],
+    ],
+    result: '우수상',
+    project: 'undertone',
+  },
+] as const;
 
-  useEffect(() => {
-    if (!playing || hovered || !visible) return;
-    const timer = window.setTimeout(() => select((active + 1) % count), 5000);
-    return () => window.clearTimeout(timer);
-  }, [active, count, hovered, playing, visible]);
+const activities = [
+  {
+    title: '교내 SW 스터디 그룹장 · 우수조 선정',
+    detail:
+      '광진구 키즈카페 입지 분석 대회에 참가해 팀의 분석 방향과 역할을 조율하고, 데이터 크롤링 및 전처리를 담당했습니다.',
+    link: 'https://github.com/2025-PNU-SW-StudyGroup/PNUSW-14',
+  },
+  {
+    title: '부산대학교 정보의생명공학부 학생회',
+    detail:
+      '2024년 기획부원으로 교수님과 함께하는 퀴즈쇼와 학과 대항 농구대회를 기획하고, 농구부와 협력해 대회 룰북을 제작했습니다.',
+  },
+  {
+    title: '경제·시사 동아리 ERIP',
+    detail:
+      '조장으로서 매주 경제·정책 이슈에 관한 토론을 이끌고, 학술지에 「코스피의 안방은 과연 한국인이 차지하고 있는가」를 집필했습니다.',
+  },
+];
 
-  return {
-    active,
-    playing,
-    select,
-    toggle: () => setPlaying((value) => !value),
-    pause: () => setPlaying(false),
-    setHovered,
-  };
-}
+const education = [
+  { name: '부산대학교 컴퓨터공학과', status: '졸업예정', date: '2023.03 – 2027.02' },
+  { name: '부산 용인고등학교', status: '졸업', date: '2016.03 – 2019.02' },
+];
 
-export function useHome(): HomeModel {
+export function useHome() {
   useDocumentTitle();
-  const carousel = useCarousel(portfolio.projects.length);
-  return { ...portfolio, carousel };
+  return { profile, skills, experience, awards, competitions, activities, education };
 }
+
+export type HomeModel = ReturnType<typeof useHome>;

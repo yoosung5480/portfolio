@@ -1,4 +1,4 @@
-type IconName = 'github' | 'mail' | 'link' | 'down' | 'back';
+type IconName = 'github' | 'mail' | 'link' | 'arrow' | 'down' | 'back';
 const paths: Record<IconName, React.ReactNode> = {
   github: (
     <path
@@ -19,7 +19,8 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6" />
     </>
   ),
-  down: <path d="M12 3v16m-6-6 6 6 6-6" />,
+  arrow: <path d="M5 19 19 5M6 5h13v13" />,
+  down: <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />,
   back: <path d="M20 12H4m7-7-7 7 7 7" />,
 };
 

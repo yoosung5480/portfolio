@@ -29,7 +29,7 @@ export function DemoVideo({ watchUrl, embedUrl, playing, onPlay }: DemoVideoProp
           </button>
         )}
       </div>
-      <a className={styles.textLink} href={watchUrl} target="_blank" rel="noreferrer">
+      <a href={watchUrl} target="_blank" rel="noreferrer">
         YouTube에서 보기 <Icon name="link" size={14} />
       </a>
     </div>

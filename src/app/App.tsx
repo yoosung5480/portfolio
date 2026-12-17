@@ -1,12 +1,11 @@
 import { lazy, Suspense } from 'react';
 import { HashRouter, Link, Route, Routes } from 'react-router';
+import { HomePage } from '../pages/home';
 import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
 import { usePagePosition } from '../shared/hooks/usePagePosition';
 import { SiteFooter, SiteHeader } from '../shared/ui/layout/SiteFrame';
 
-const HomePage = lazy(() =>
-  import('../pages/home').then((module) => ({ default: module.HomePage })),
-);
+const ViplabPage = lazy(() => import('../pages/viplab/ViplabPage'));
 const HaiPage = lazy(() =>
   import('../pages/hai').then((module) => ({ default: module.HaiPage })),
 );
@@ -62,6 +61,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/hai" element={<HaiPage />} />
+            <Route path="/viplab" element={<ViplabPage />} />
             <Route path="/speaknote" element={<SpeakNotePage />} />
             <Route path="/open-source" element={<OpenSourcePage />} />
             <Route path="/sunghyun-accounting" element={<SunghyunAccountingPage />} />

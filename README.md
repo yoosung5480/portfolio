@@ -34,7 +34,7 @@ npm run preview
 ```text
 portfolio/
 ├── .github/workflows/  # GitHub Pages 배포
-├── public/             # 빌드에 그대로 복사되는 브랜드 설정과 정적 파일
+├── public/             # 빌드에 그대로 복사되는 글꼴 라이선스 등 정적 파일
 ├── src/
 │   ├── main.tsx        # React 앱 시작점
 │   ├── app/App.tsx     # URL 라우팅과 공통 레이아웃 연결

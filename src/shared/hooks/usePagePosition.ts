@@ -1,26 +1,27 @@
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router';
 
+// Keep saved links to sections of the previous portfolio useful.
+const previousSections: Record<string, string> = {
+  projects: 'experience',
+  'project-map': 'experience',
+  resume: 'experience',
+};
+
 export function usePagePosition() {
   const location = useLocation();
   useLayoutEffect(() => {
-    if (location.hash) {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target) {
-        target.focus({ preventScroll: true });
-        target.scrollIntoView({ block: 'start' });
-        return;
-      }
+    const section = location.pathname === '/'
+      ? new URLSearchParams(location.search).get('section')
+      : null;
+    const id = location.hash.slice(1) || section;
+    const target = id && document.getElementById(previousSections[id] ?? id);
+
+    if (target && target.id !== 'profile') {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    } else {
+      window.scrollTo(0, 0);
     }
-    const section = new URLSearchParams(location.search).get('section');
-    if (
-      location.pathname === '/' &&
-      section &&
-      ['profile', 'projects', 'resume', 'skills'].includes(section)
-    ) {
-      document.getElementById(section)?.scrollIntoView();
-      return;
-    }
-    window.scrollTo(0, 0);
   }, [location]);
 }

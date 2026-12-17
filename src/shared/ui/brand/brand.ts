@@ -1,19 +1,6 @@
-declare global {
-  interface Window {
-    PORTFOLIO_BRAND: Readonly<{
-      name: string;
-      title: string;
-      email: string;
-      github: string;
-      colors: Record<string, string>;
-    }>;
-  }
-}
-
-export const brand = window.PORTFOLIO_BRAND;
-
-export function applyBrandColors() {
-  for (const [key, color] of Object.entries(brand.colors)) {
-    document.documentElement.style.setProperty(`--${key}`, color);
-  }
-}
+export const brand = {
+  name: '정유성',
+  title: '정유성 | AI Engineer',
+  email: 'yoosung0714@gmail.com',
+  github: 'https://github.com/yoosung5480',
+};
